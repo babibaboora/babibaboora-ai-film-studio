@@ -1,0 +1,4 @@
+interface:
+  display_name: "影视人物信息图"
+  short_description: "从小说与资产注册表生成统一人物信息图、角色卡及素材交付清单"
+  default_prompt: "使用 $film-character-assets 按指定章节生成待制作人物素材。"
