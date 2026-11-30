@@ -1,7 +1,7 @@
 interface:
-  display_name: 影视场景与道具图 V2.5
-  short_description: 生成影视场景母图、人物站位、多视角和道具图，并校验空间一致性与素材命名。
-  default_prompt: 使用 $film-scene-prop-assets 根据小说和资产注册表制作场景及道具图。
+  display_name: 影视场景与道具图 V2.6
+  short_description: 生成场景母图、人物站位、多视角和道具图，自动回写并交付最新完整资产注册表。
+  default_prompt: 使用 $film-scene-prop-assets 根据小说和资产注册表制作场景及道具图，并直接交付更新后的完整注册表。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
