@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | [film-asset-registry](skills/film-asset-registry/) | V3.4 | 影视资产注册表：人物、群体、场景、道具、音色、空间基准、人物站位及版本管理 | 已发布 |
 | [film-character-assets](skills/film-character-assets/) | V6.2 | 影视人物资产：人物信息图、三视图角色卡、群体设定图、高清面部参考及素材交付 | 已发布 |
-| 场景与道具图生成 | — | 场景母图、多视角场景、人物站位参考、道具资产 | 规划中 |
+| [film-scene-prop-assets](skills/film-scene-prop-assets/) | V2.5 | 场景母图、多视角、人物站位参考、道具图及一致性校验 | 已发布 |
 | AI 影视分镜提示词 | — | 剧情拆分、镜头设计、资产引用、时间轴及视频生成提示词 | 规划中 |
 
 版本号沿用各技能原有通用模板的版本，持续更新。
@@ -66,6 +66,21 @@ flowchart TD
 
 根据需要也可以输出无文字角色卡、高清面部标准照或群体设定图。完成后，将素材交付清单用于更新注册表。
 
+### 3. 制作场景与道具资产
+
+上传小说、最新注册表及已有参考素材，调用：
+
+```text
+@film-scene-prop-assets
+指定章节：第1章
+制作范围：仅待制作资产
+人物站位展示方式：母图+必要多视角
+图片比例：16:9
+执行模式：直接生成图片
+```
+
+可按需生成无面部特征站位指导图，分别锁定空间与人物身份；完成后将Excel素材交付清单用于更新注册表。
+
 以上为调用示例，具体调用语法和图像生成能力取决于所使用的 AI 环境。
 
 ## 统一资产管理规范
@@ -99,7 +114,8 @@ babibaboora-ai-film-studio/
 ├── README.md
 └── skills/
     ├── film-asset-registry/
-    └── film-character-assets/
+    ├── film-character-assets/
+    └── film-scene-prop-assets/
 ```
 
 每个已发布技能包含核心执行说明 `SKILL.md`，并按需提供参考规范、配置及辅助脚本。
