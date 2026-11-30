@@ -1,0 +1,13 @@
+interface:
+  display_name: 影视资产注册表
+  short_description: 从小说或剧本提取影视资产，统一管理版本、站位及素材，并生成可编辑注册表
+  default_prompt: 使用 $film-asset-registry 分析上传的小说并生成或更新影视资产注册表。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
