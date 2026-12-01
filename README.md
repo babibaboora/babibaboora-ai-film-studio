@@ -11,7 +11,7 @@
 | 技能 | 版本 | 功能 | 状态 |
 | --- | --- | --- | --- |
 | [film-asset-registry](skills/film-asset-registry/) | V3.5 | 影视资产注册表：人物、群体、场景、道具、音色身份绑定、空间基准、人物站位及版本管理 | 已发布 |
-| [film-character-assets](skills/film-character-assets/) | V6.3 | 影视人物资产：人物信息图、三视图角色卡、群体设定图、高清面部参考及自动更新完整资产注册表 | 已发布 |
+| [film-character-assets](skills/film-character-assets/) | V6.4 | 影视人物资产：人物信息图、三视图角色卡、群体设定图、高清面部参考、人物音色关联及自动更新完整资产注册表 | 已发布 |
 | [film-scene-prop-assets](skills/film-scene-prop-assets/) | V2.6 | 场景母图、多视角、人物站位、道具图及自动更新完整资产注册表 | 已发布 |
 | [film-storyboard-prompts](skills/film-storyboard-prompts/) | V5.6 | 影视分镜、人物站位与场景视角、音色绑定、素材需求、时间轴及视频生成提示词 | 已发布 |
 
@@ -61,13 +61,14 @@ flowchart TD
 指定章节：第1章
 人物制作范围：仅待制作素材
 输出类型：完整人物信息图
+音色关联管理：自动关联已有音色
 图片比例：16:9
 执行模式：全自动
 ```
 
 根据需要也可以输出无文字角色卡、高清面部标准照或群体设定图。每批完成后直接交付图片及最新完整资产注册表，无需手动合并素材交付清单。
 
-[下载独立 TXT 通用模板 V6.3](templates/02-人物信息图/小说全人物提取与人物信息图生成通用模板_V6.3.txt)。
+[下载独立 TXT 通用模板 V6.4](templates/02-人物信息图/小说全人物提取与人物信息图生成通用模板_V6.4.txt)。
 
 ### 3. 制作场景与道具资产
 
