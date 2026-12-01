@@ -10,7 +10,7 @@
 
 | 技能 | 版本 | 功能 | 状态 |
 | --- | --- | --- | --- |
-| [film-asset-registry](skills/film-asset-registry/) | V3.4 | 影视资产注册表：人物、群体、场景、道具、音色、空间基准、人物站位及版本管理 | 已发布 |
+| [film-asset-registry](skills/film-asset-registry/) | V3.5 | 影视资产注册表：人物、群体、场景、道具、音色身份绑定、空间基准、人物站位及版本管理 | 已发布 |
 | [film-character-assets](skills/film-character-assets/) | V6.3 | 影视人物资产：人物信息图、三视图角色卡、群体设定图、高清面部参考及自动更新完整资产注册表 | 已发布 |
 | [film-scene-prop-assets](skills/film-scene-prop-assets/) | V2.6 | 场景母图、多视角、人物站位、道具图及自动更新完整资产注册表 | 已发布 |
 | [film-storyboard-prompts](skills/film-storyboard-prompts/) | V5.5 | 影视分镜、人物站位与场景视角、素材需求、时间轴及视频生成提示词 | 已发布 |
