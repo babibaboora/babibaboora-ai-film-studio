@@ -76,6 +76,42 @@ def validate(path):
             errors.append(f"无效素材视角 {view}")
         if r.get("制作状态") not in ("待制作","已生成","已确认","生成失败"):
             errors.append(f"无效素材状态 {vid}")
+    # Voice identity belongs to the independent VO asset; bindings are per speaker
+    # version and story scope, not per visual scene or performance emotion.
+    voice_ids = {v for v in versions if v.startswith("VO")}
+    speakers = {v for v in versions if v.startswith(("CH", "GR"))}
+    default_bindings = set()
+    voice_samples = {}
+    for r in rows(names[6]):
+        vid = r.get("完整资产版本编号")
+        fn = r.get("素材文件名")
+        if vid in voice_ids and fn and r.get("制作状态") in ("已生成", "已确认"):
+            voice_samples.setdefault(vid, set()).add(fn)
+    for r in rows(names[5]):
+        vid = r.get("完整版本编号")
+        sample = r.get("主参考音频文件名")
+        if sample and sample not in ("待确认", "待制作", "无") and sample not in voice_samples.get(vid, set()):
+            errors.append(f"音色主参考素材未登记或未生成 {vid}/{sample}")
+    for r in rows(names[15]):
+        speaker = r.get("人物或群体完整版本编号")
+        voice = r.get("音色完整版本编号")
+        use = r.get("使用类型")
+        status = r.get("关联状态")
+        default = r.get("是否默认音色")
+        if voice not in voice_ids:
+            errors.append(f"音色绑定不存在 {voice}")
+        if speaker not in speakers and not (use == "旁白" and not speaker and r.get("说话人名称")):
+            errors.append(f"无效音色绑定人物 {speaker}/{voice}")
+        if use not in ("对白", "画外音", "群体合声", "旁白"):
+            errors.append(f"无效音色使用类型 {voice}/{use}")
+        if status not in ("有效", "待确认", "已停用") or default not in ("是", "否"):
+            errors.append(f"无效音色绑定状态 {speaker}/{voice}")
+        if status == "有效" and default == "是":
+            key = (speaker or r.get("说话人名称"), use, r.get("语言"),
+                   r.get("适用章节"), r.get("剧情节点"))
+            if key in default_bindings:
+                errors.append(f"重复默认音色绑定 {speaker}/{voice}")
+            default_bindings.add(key)
     overview = rows(names[0])
     if len(overview)!=1 or not overview[0].get("项目唯一编号") or not re.fullmatch(r"R[0-9]{3,}", str(overview[0].get("注册表修订号") or "")):
         errors.append("项目总览须有一行有效项目及修订号")
